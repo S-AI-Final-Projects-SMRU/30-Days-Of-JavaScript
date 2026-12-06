@@ -32,6 +32,7 @@
     - [Exercise: Level 1](#exercise-level-1)
     - [Exercise: Level 2](#exercise-level-2)
     - [Exercise: Level 3](#exercise-level-3)
+  - [Added Activity: Capstone Task Board Applied Lab](#added-activity-capstone-task-board-applied-lab)
   - [Testimony](#testimony)
   - [Support](#support)
 
@@ -54,6 +55,20 @@
 ### Exercise: Level 2
 
 ### Exercise: Level 3
+
+## Added Activity: Capstone Task Board Applied Lab
+
+> **Note:** This is an added applied lab activity (`R54-T001`), not an original numbered exercise.
+
+- **Files:** [Applied Lab README](./applied-labs/r54-t001/README.md) · [example.js](./applied-labs/r54-t001/example.js) · [index.html](./applied-labs/r54-t001/index.html) · [check.mjs](./applied-labs/r54-t001/check.mjs)
+- **Summary:** Small local task board demonstrating add, complete, and filter actions backed by versioned `localStorage` (`version: 1`) and safe recovery from corrupt storage.
+- **Inputs:**
+  1. Add two tasks (`"Buy milk"`, `"Write tests"`), mark `"Buy milk"` complete, reload the page, and select the **Completed** filter.
+  2. Seed `localStorage` with malformed JSON (`"{corrupt-json"`), an unsupported schema version (`version: 99`), or invalid task entries, then reload.
+- **Expected result:**
+  1. After reload and filtering by **Completed**, only `"Buy milk"` appears (`"Write tests"` remains active under **Active** and both appear under **All**).
+  2. Corrupt or incompatible storage resets cleanly to an empty v1 board with a visible recovery status notice, zero console/page errors, and full ability to add and persist new tasks afterward.
+- **Automated check:** `node 30_Day_Mini_project_final/applied-labs/r54-t001/check.mjs`
 
 🌕 Your journey to greatness completed successfully. You reached high level of greatness. Now, you are much greater than ever before. I knew what it takes to reach to this level and you made to this point. You are a real hero. Now, it is time to celebrate your success with a friend or with a family. I am looking forward to seeing you in an other challenge.
 
