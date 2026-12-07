@@ -29,6 +29,7 @@
 		- [Exercises Level 1](#exercises-level-1)
 		- [Exercises Level 2](#exercises-level-2)
 		- [Exercises Level 3](#exercises-level-3)
+	- [Added Activity: JSON Round-Trip & Boundary Validation Lab](#added-activity-json-round-trip--boundary-validation-lab)
 
 # Day 16
 
@@ -592,6 +593,24 @@ const txt = `{
 
 1. Parse the *txt* JSON to object.
 2. Find the user who has many skills from the variable stored in *txt*.
+
+## Added Activity: JSON Round-Trip & Boundary Validation Lab
+
+> **Note:** This is an added applied lab activity (`R54-T002`), not an original numbered exercise.
+
+- **Files:** [Applied Lab README](./applied-labs/r54-t002/README.md) · [example.js](./applied-labs/r54-t002/example.js) · [example.test.mjs](./applied-labs/r54-t002/example.test.mjs)
+- **Summary:** Validates a fixed 4-field record schema (`id`, `count`, `active`, `note`) around `JSON.stringify()` and `JSON.parse()`, explicitly rejects values JSON cannot preserve, and enforces strict boundary and empty/invalid-input checks.
+- **Exact Boundary Conditions:**
+  - **JSON-safe primitive round-trip:** Plain objects with finite `number` values (within IEEE-754 finite numbers, safely representing integers up to `Number.MAX_SAFE_INTEGER` = `9007199254740991`), `string`, `boolean`, and `null` round-trip identically through `JSON.stringify()` and `JSON.parse()`.
+  - **Unsupported `BigInt` boundary:** JSON (RFC 8259) has no `BigInt` type. Native `JSON.stringify()` throws a `TypeError` on `BigInt` values (such as `42n` or `9007199254740993n`); the lab catches this before serialization and throws `JsonRoundTripError` (`ERR_UNSUPPORTED_BIGINT`).
+  - **Silent data-loss values:** `NaN`, `Infinity`, and `-Infinity` silently serialize to `null` (`ERR_NON_FINITE_NUMBER`), `-0` normalizes to `+0` (`ERR_NEGATIVE_ZERO`), `undefined`/`function`/`symbol` properties are silently omitted (`ERR_UNSERIALIZABLE_VALUE`), and `Date`/`Map`/`Set`/`RegExp` lose their runtime types (`ERR_SCHEMA_VALIDATION`). All are rejected explicitly.
+  - **Empty and invalid inputs:** Empty objects `{}` (`ERR_EMPTY_RECORD`), empty or whitespace-only JSON strings `""` / `"   "` (`ERR_EMPTY_JSON_INPUT`), empty/whitespace-only `id` (`ERR_EMPTY_FIELD`), malformed JSON (`ERR_INVALID_JSON_SYNTAX`), missing/unknown fields (`ERR_MISSING_FIELD` / `ERR_UNKNOWN_FIELD`), and non-object inputs (`ERR_INVALID_RECORD`) are rejected deterministically.
+- **Inputs & Expected Results:**
+  1. `{ id: 'rec-001', count: 42, active: true, note: null }` -> serializes to `'{"id":"rec-001","count":42,"active":true,"note":null}'` and parses back to an identical record.
+  2. `{ id: 'rec-max', count: Number.MAX_SAFE_INTEGER, active: false, note: '' }` -> round-trips identically at the `MAX_SAFE_INTEGER` boundary with an allowed empty `note`.
+  3. `{ id: 'rec-bigint-1', count: 42n, active: true, note: null }` -> rejected with `JsonRoundTripError` (`code: 'ERR_UNSUPPORTED_BIGINT'`).
+  4. `{}` / `'   '` / `{ id: '  ', ... }` / `count: Infinity` / `note: undefined` -> rejected with `ERR_EMPTY_RECORD`, `ERR_EMPTY_JSON_INPUT`, `ERR_EMPTY_FIELD`, `ERR_NON_FINITE_NUMBER`, and `ERR_UNSERIALIZABLE_VALUE` respectively.
+- **Verification:** Run `node --test 16_Day_JSON/applied-labs/r54-t002/example.test.mjs`.
 
 🎉 CONGRATULATIONS ! 🎉
 
