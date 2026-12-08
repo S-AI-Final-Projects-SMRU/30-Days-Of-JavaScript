@@ -2,6 +2,7 @@
 
 - **Task:** `R54-T001` — Day 30: capstone state restoration
 - **Branch:** `R54-T001` (from `master` at `b143737586aa17d7afc2e31d0b257c40512913d7`)
+- **Prerequisites:** `cd 30_Day_Mini_project_final/applied-labs/r54-t001 && npm ci && npx playwright install chromium`
 - **Command:** `node 30_Day_Mini_project_final/applied-labs/r54-t001/check.mjs`
 - **Exit Code:** `0`
 

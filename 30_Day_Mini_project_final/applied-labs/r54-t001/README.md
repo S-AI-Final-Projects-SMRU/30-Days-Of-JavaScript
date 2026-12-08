@@ -15,8 +15,13 @@ Added applied lab implementing the smallest useful complete example of a local t
 
 ## Run Checks
 
-```bash
-cd 30_Day_Mini_project_final/applied-labs/r54-t001 && npm ci && npx playwright install chromium
-cd ../../..
-node 30_Day_Mini_project_final/applied-labs/r54-t001/check.mjs
-```
+In a clean environment, install the locked `@playwright/test` dependency and Chromium browser before running the published check command from the repository root:
+
+1. Install dependencies and Chromium:
+   ```bash
+   cd 30_Day_Mini_project_final/applied-labs/r54-t001 && npm ci && npx playwright install chromium
+   ```
+2. Run the published check command from the repository root:
+   ```bash
+   node 30_Day_Mini_project_final/applied-labs/r54-t001/check.mjs
+   ```

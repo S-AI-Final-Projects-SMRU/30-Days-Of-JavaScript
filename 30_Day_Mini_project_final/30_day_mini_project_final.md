@@ -68,7 +68,8 @@
 - **Expected result:**
   1. After reload and filtering by **Completed**, only `"Buy milk"` appears (`"Write tests"` remains active under **Active** and both appear under **All**).
   2. Corrupt or incompatible storage resets cleanly to an empty v1 board with a visible recovery status notice, zero console/page errors, and full ability to add and persist new tasks afterward.
-- **Automated check:** `node 30_Day_Mini_project_final/applied-labs/r54-t001/check.mjs`
+- **Install prerequisites (clean environment / first run):** `cd 30_Day_Mini_project_final/applied-labs/r54-t001 && npm ci && npx playwright install chromium`
+- **Automated check (run from repository root after installing prerequisites):** `node 30_Day_Mini_project_final/applied-labs/r54-t001/check.mjs`
 
 🌕 Your journey to greatness completed successfully. You reached high level of greatness. Now, you are much greater than ever before. I knew what it takes to reach to this level and you made to this point. You are a real hero. Now, it is time to celebrate your success with a friend or with a family. I am looking forward to seeing you in an other challenge.
 
