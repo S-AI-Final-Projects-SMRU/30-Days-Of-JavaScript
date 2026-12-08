@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 21 Applied Lab — DOM List Rendering (R54-T003)</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        max-width: 640px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        color: #1f2937;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+      button {
+        padding: 0.45rem 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background: #f9fafb;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #f3f4f6;
+      }
+      .empty-state {
+        padding: 0.75rem 1rem;
+        border: 1px dashed #9ca3af;
+        border-radius: 6px;
+        color: #4b5563;
+        background: #f9fafb;
+      }
+      ul {
+        padding-left: 1.25rem;
+      }
+      li {
+        margin: 0.35rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>DOM List Rendering</h1>
+    <p>Renders supplied records safely with <code>textContent</code> and a visible empty state.</p>
+
+    <div class="controls">
+      <button type="button" data-testid="preset-three">Load 3 records</button>
+      <button type="button" data-testid="preset-empty">Load []</button>
+      <button type="button" data-testid="preset-script">Load &lt;script&gt; string</button>
+    </div>
+
+    <div data-testid="empty-state" class="empty-state">No items</div>
+    <ul data-testid="item-list"></ul>
+
+    <script type="module" src="./example.js"></script>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+{
+  "task": "R54-T003",
+  "prerequisites": "cd 21_Day_DOM/applied-labs/r54-t003 && npm ci && npx playwright install chromium",
+  "command": "node 21_Day_DOM/applied-labs/r54-t003/check.mjs",
+  "exitCode": 0,
+  "toolVersions": {
+    "node": "v24.18.0",
+    "npm": "11.16.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6 (playwright chromium-headless-shell v1255)"
+  },
+  "checks": [
+    {
+      "name": "reference comparison — three records produce three list items",
+      "input": ["Alpha", "Beta", "Gamma"],
+      "expected": {
+        "itemCount": 3,
+        "itemsText": ["Alpha", "Beta", "Gamma"],
+        "emptyStateVisible": false,
+        "injectedElementCount": 0
+      },
+      "actual": {
+        "itemCount": 3,
+        "itemsText": ["Alpha", "Beta", "Gamma"],
+        "emptyStateVisible": false,
+        "injectedElementCount": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "reference comparison — empty array shows No items",
+      "input": [],
+      "expected": {
+        "itemCount": 0,
+        "itemsText": [],
+        "emptyStateVisible": true,
+        "emptyStateText": "No items",
+        "injectedElementCount": 0
+      },
+      "actual": {
+        "itemCount": 0,
+        "itemsText": [],
+        "emptyStateVisible": true,
+        "emptyStateText": "No items",
+        "injectedElementCount": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "reference comparison — script string is displayed as literal text",
+      "input": ["<script>window.__xssTriggered = true;</script>"],
+      "expected": {
+        "itemCount": 1,
+        "itemsText": ["<script>window.__xssTriggered = true;</script>"],
+        "emptyStateVisible": false,
+        "injectedElementCount": 0,
+        "xssTriggered": false
+      },
+      "actual": {
+        "itemCount": 1,
+        "itemsText": ["<script>window.__xssTriggered = true;</script>"],
+        "emptyStateVisible": false,
+        "injectedElementCount": 0,
+        "xssTriggered": false
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "reference comparison — mixed HTML and script strings are all rendered as text",
+      "input": ["Plain item", "<b>Bold</b>", "<script>throw new Error(\"xss\")</script>"],
+      "expected": {
+        "itemCount": 3,
+        "itemsText": ["Plain item", "<b>Bold</b>", "<script>throw new Error(\"xss\")</script>"],
+        "emptyStateVisible": false,
+        "injectedElementCount": 0
+      },
+      "actual": {
+        "itemCount": 3,
+        "itemsText": ["Plain item", "<b>Bold</b>", "<script>throw new Error(\"xss\")</script>"],
+        "emptyStateVisible": false,
+        "injectedElementCount": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "toggle from non-empty list back to empty state cleanly",
+      "input": ["load 3 records", "load []"],
+      "expected": {
+        "finalItemCount": 0,
+        "emptyStateVisible": true,
+        "emptyStateText": "No items"
+      },
+      "actual": {
+        "finalItemCount": 0,
+        "emptyStateVisible": true,
+        "emptyStateText": "No items"
+      },
+      "status": "PASS"
+    }
+  ]
+}

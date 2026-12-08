@@ -1,0 +1,14 @@
+{
+  "name": "r54-t003-day21-dom-list-rendering",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Day 21 applied lab: DOM list rendering with textContent, empty state, and reference comparison",
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2",
+    "@playwright/test": "1.65.2"
+  }
+}
