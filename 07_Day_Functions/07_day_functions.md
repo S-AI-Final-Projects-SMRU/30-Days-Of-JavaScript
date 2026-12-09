@@ -38,6 +38,7 @@
 		- [Exercises: Level 1](#exercises-level-1)
 		- [Exercises: Level 2](#exercises-level-2)
 		- [Exercises: Level 3](#exercises-level-3)
+	- [Added Activity: Function Defaults — State & Invariant Lab](#added-activity-function-defaults--state--invariant-lab)
 
 # 📔 Day 7
 
@@ -702,6 +703,24 @@ It Will be covered in other section.
     ```
 
 1. Write a function called reverseCountries, it takes countries array and first it copy the array and returns the reverse of the original array
+
+## Added Activity: Function Defaults — State & Invariant Lab
+
+> **Note:** This is an added applied lab activity (`R54-T004`), not an original numbered exercise.
+
+- **Files:** [Applied Lab README](./applied-labs/r54-t004/README.md) · [example.js](./applied-labs/r54-t004/example.js) · [example.test.mjs](./applied-labs/r54-t004/example.test.mjs)
+- **Summary:** Greeting function with default language (`en`), explicit blank-name rejection, and a stateful session verifying the input/state-to-output invariant across a sequence of operations.
+- **Inputs:**
+  1. `name = 'Ada'`, `language = 'en'`
+  2. `name = 'Ada'`, `language` omitted
+  3. Blank `name` (`''`, `'   '`)
+  4. Sequence of valid and rejected calls on `createGreetingSession()`
+- **Expected result:**
+  1. `greet('Ada', 'en')` returns `'Hello, Ada!'`.
+  2. `greet('Ada')` uses the default `'en'` and returns `'Hello, Ada!'`.
+  3. Blank names are rejected with an `Error`.
+  4. Across the operation sequence, `history.length === acceptedCount`, `totalAttempts === acceptedCount + rejectedCount`, and rejected calls never mutate `history` or `lastGreeting`.
+- **Automated check (run from repository root):** `node --test 07_Day_Functions/applied-labs/r54-t004/example.test.mjs`
 
 🎉 CONGRATULATIONS ! 🎉
 
