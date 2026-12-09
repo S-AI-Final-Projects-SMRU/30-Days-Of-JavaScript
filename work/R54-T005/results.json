@@ -1,0 +1,93 @@
+{
+  "task": "R54-T005",
+  "title": "Day 27: local portfolio navigation — deterministic fixture lab",
+  "branch": "R54-T005",
+  "command": "node 27_Day_Mini_project_portfolio/applied-labs/r54-t005/check.mjs",
+  "exitCode": 0,
+  "toolVersions": {
+    "node": "v24.18.0",
+    "npm": "11.16.0",
+    "playwright": "1.65.2",
+    "os": "macOS (arm64)"
+  },
+  "checks": [
+    {
+      "name": "Pure fixture helpers",
+      "inputs": {
+        "projectsCount": 4,
+        "selectedTag": "dom",
+        "clearedTag": null
+      },
+      "expected": {
+        "tags": ["accessibility", "css", "dom", "javascript", "storage", "testing"],
+        "filteredIds": ["proj-1", "proj-3"],
+        "clearedIds": ["proj-1", "proj-2", "proj-3", "proj-4"]
+      },
+      "actual": {
+        "tags": ["accessibility", "css", "dom", "javascript", "storage", "testing"],
+        "filteredIds": ["proj-1", "proj-3"],
+        "clearedIds": ["proj-1", "proj-2", "proj-3", "proj-4"]
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "Run 1 — keyboard navigation, tag filter, clear, visible focus",
+      "inputs": {
+        "injectedClockStart": "2026-01-15T10:00:00.000Z",
+        "navSequence": ["Tab -> about", "ArrowRight -> projects", "Enter"],
+        "tagAction": "Tab -> dom, Enter",
+        "clearAction": "Tab -> Clear filter, Enter"
+      },
+      "expected": {
+        "activeNavSection": "projects",
+        "filteredIds": ["proj-1", "proj-3"],
+        "restoredIds": ["proj-1", "proj-2", "proj-3", "proj-4"],
+        "focusOutlineVisible": true,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      "actual": {
+        "activeNavSection": "projects",
+        "filteredIds": ["proj-1", "proj-3"],
+        "restoredIds": ["proj-1", "proj-2", "proj-3", "proj-4"],
+        "focusOutlineVisible": true,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "Run 2 — isolated browser context verification",
+      "inputs": {
+        "injectedClockStart": "2026-01-15T10:00:00.000Z",
+        "navSequence": ["Tab -> about", "ArrowRight -> projects", "Enter"],
+        "tagAction": "Tab -> dom, Enter",
+        "clearAction": "Tab -> Clear filter, Enter"
+      },
+      "expected": {
+        "activeNavSection": "projects",
+        "filteredIds": ["proj-1", "proj-3"],
+        "restoredIds": ["proj-1", "proj-2", "proj-3", "proj-4"],
+        "focusOutlineVisible": true,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      "actual": {
+        "activeNavSection": "projects",
+        "filteredIds": ["proj-1", "proj-3"],
+        "restoredIds": ["proj-1", "proj-2", "proj-3", "proj-4"],
+        "focusOutlineVisible": true,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "Two isolated runs agree identically",
+      "inputs": "Full DOM, storage, clock, and event snapshots from Run 1 and Run 2",
+      "expected": "assert.deepStrictEqual(run1, run2) passes",
+      "actual": "Run 1 and Run 2 snapshots matched identically",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 27 Applied Lab: Local Portfolio Navigation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --focus-ring: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .nav-list {
+      display: flex;
+      gap: 12px;
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 500;
+    }
+
+    .nav-link[aria-current="page"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-link:focus-visible,
+    .tag-btn:focus-visible,
+    .clear-btn:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+      align-items: center;
+    }
+
+    .tag-btn,
+    .clear-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .tag-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .clear-btn {
+      margin-left: auto;
+      background: #f1f5f9;
+    }
+
+    .status-bar {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .project-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: var(--bg);
+    }
+
+    .project-title {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .project-summary {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .project-tag {
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="portfolio-app">
+    <header>
+      <h1>Local Portfolio</h1>
+      <nav aria-label="Portfolio sections">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#about" data-section="about" aria-current="page">About</a></li>
+          <li><a class="nav-link" href="#projects" data-section="projects">Projects</a></li>
+          <li><a class="nav-link" href="#skills" data-section="skills">Skills</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="about" tabindex="-1">
+        <h2>About</h2>
+        <p id="active-section-note">Local portfolio fixture with keyboard-accessible navigation and deterministic tag filtering.</p>
+      </section>
+
+      <section id="projects" tabindex="-1">
+        <h2>Projects</h2>
+        <div class="filter-toolbar" role="toolbar" aria-label="Filter projects by tag" id="tag-toolbar"></div>
+        <p class="status-bar" id="filter-status" aria-live="polite"></p>
+        <ul class="project-list" id="project-list"></ul>
+      </section>
+
+      <section id="skills" tabindex="-1">
+        <h2>Skills</h2>
+        <p>JavaScript, DOM APIs, Accessibility, Local Fixtures, Playwright Testing.</p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./example.js"></script>
+</body>
+</html>
