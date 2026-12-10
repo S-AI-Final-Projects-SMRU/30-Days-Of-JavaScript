@@ -531,6 +531,22 @@ distance = 12
     [{word:'I', count:3}, {word:'teaching', count:2}, {word:'teacher', count:2}]
   ```
 
+## Added Activity: Regex Date Extraction & Validation Applied Lab
+
+> **Note:** This is an added applied lab activity (`R54-T006`), not an original numbered exercise.
+
+- **Files:** [Applied Lab README](./applied-labs/r54-t006/README.md) · [example.js](./applied-labs/r54-t006/example.js) · [example.test.mjs](./applied-labs/r54-t006/example.test.mjs)
+- **Summary:** Extracts named `year`, `month`, and `day` capture groups from `YYYY-MM-DD` strings and refactors calendar validation into a clearly named `isValidCalendarDate` helper while preserving the baseline contract.
+- **Inputs:**
+  1. `'2024-02-29'` (leap day in a leap year)
+  2. `'2023-02-29'` (leap day in a non-leap year)
+  3. `'not-a-date'` (non-matching input)
+- **Expected result:**
+  1. `'2024-02-29'` → `{ valid: true, year: 2024, month: 2, day: 29 }`
+  2. `'2023-02-29'` → `{ valid: false, year: 2023, month: 2, day: 29, reason: 'invalid calendar date' }`
+  3. `'not-a-date'` → `null`
+- **Automated check (run from repository root):** `node --test 12_Day_Regular_expressions/applied-labs/r54-t006/example.test.mjs`
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 11](../11_Day_Destructuring_and_spreading/11_day_destructuring_and_spreading.md) | [Day 13 >>](../13_Day_Console_object_methods/13_day_console_object_methods.md)
