@@ -1,0 +1,55 @@
+{
+  "task": "R54-T007",
+  "branch": "R54-T007",
+  "baseCommit": "b143737586aa17d7afc2e31d0b257c40512913d7",
+  "command": "node --test 02_Day_Data_types/applied-labs/r54-t007/example.test.mjs",
+  "exampleCommand": "node 02_Day_Data_types/applied-labs/r54-t007/example.js",
+  "exitCode": 0,
+  "toolVersions": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64"
+  },
+  "checks": [
+    {
+      "name": "published example executes every fixture and matches expected output",
+      "inputs": [" 12 ", "", "hello", "0"],
+      "expected": [
+        { "ok": true, "value": 12 },
+        { "ok": false, "value": null, "reason": "empty string" },
+        { "ok": false, "value": null, "reason": "not a finite number" },
+        { "ok": true, "value": 0 }
+      ],
+      "actual": [
+        { "ok": true, "value": 12 },
+        { "ok": false, "value": null, "reason": "empty string" },
+        { "ok": false, "value": null, "reason": "not a finite number" },
+        { "ok": true, "value": 0 }
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "worked explanation captures intermediate state from input to output",
+      "inputs": [" 12 ", "", "hello", "0"],
+      "expected": "Intermediate trim, empty-string guard, Number() cast, and isFinite checks match worked table",
+      "actual": "All intermediate state assertions passed",
+      "status": "pass"
+    },
+    {
+      "name": "edge cases reject whitespace-only, non-finite, and non-string inputs while accepting decimals",
+      "inputs": ["   ", "Infinity", null, " -3.5 "],
+      "expected": [
+        { "ok": false, "value": null, "reason": "empty string" },
+        { "ok": false, "value": null, "reason": "not a finite number" },
+        { "ok": false, "value": null, "reason": "input must be a string" },
+        { "ok": true, "value": -3.5 }
+      ],
+      "actual": [
+        { "ok": false, "value": null, "reason": "empty string" },
+        { "ok": false, "value": null, "reason": "not a finite number" },
+        { "ok": false, "value": null, "reason": "input must be a string" },
+        { "ok": true, "value": -3.5 }
+      ],
+      "status": "pass"
+    }
+  ]
+}

@@ -975,6 +975,24 @@ console.log(numInt) // 9
 
 4. Calculate the total annual income of the person by extracting the numbers from the following text. 'He earns 5000 euro from salary per month, 10000 euro annual bonus, 15000 euro online courses per month.'
 
+## Added Activity: Explicit Type Conversion Applied Lab
+
+> **Note:** This is an added applied lab activity (`R54-T007`), not an original numbered exercise.
+
+- **Files:** [Applied Lab README](./applied-labs/r54-t007/README.md) · [example.js](./applied-labs/r54-t007/example.js) · [example.test.mjs](./applied-labs/r54-t007/example.test.mjs)
+- **Summary:** Parses numeric form strings using `trim()` and `Number()` with explicit empty-string rejection, tracing each value from input through intermediate state to output.
+- **Inputs:**
+  1. `' 12 '` (padded numeric string)
+  2. `''` (empty string)
+  3. `'hello'` (non-numeric string)
+  4. `'0'` (explicit zero string)
+- **Expected result:**
+  1. `' 12 '` → `{ ok: true, value: 12 }`
+  2. `''` → `{ ok: false, value: null, reason: 'empty string' }`
+  3. `'hello'` → `{ ok: false, value: null, reason: 'not a finite number' }`
+  4. `'0'` → `{ ok: true, value: 0 }`
+- **Automated check (run from repository root):** `node --test 02_Day_Data_types/applied-labs/r54-t007/example.test.mjs`
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 1](../readMe.md) | [Day 3 >>](../03_Day_Booleans_operators_date/03_booleans_operators_date.md)
