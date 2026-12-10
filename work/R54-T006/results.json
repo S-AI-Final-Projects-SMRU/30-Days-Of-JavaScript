@@ -1,0 +1,79 @@
+{
+  "task": "R54-T006",
+  "branch": "R54-T006",
+  "baseCommit": "b143737586aa17d7afc2e31d0b257c40512913d7",
+  "toolVersions": {
+    "node": "v24.18.0",
+    "arch": "arm64",
+    "os": "macOS"
+  },
+  "commands": [
+    {
+      "command": "node 12_Day_Regular_expressions/applied-labs/r54-t006/example.js",
+      "exitCode": 0
+    },
+    {
+      "command": "node --test 12_Day_Regular_expressions/applied-labs/r54-t006/example.test.mjs",
+      "exitCode": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0
+    }
+  ],
+  "fixtures": [
+    {
+      "input": "2024-02-29",
+      "expected": { "valid": true, "year": 2024, "month": 2, "day": 29 },
+      "actual": { "valid": true, "year": 2024, "month": 2, "day": 29 },
+      "status": "PASS"
+    },
+    {
+      "input": "2023-02-29",
+      "expected": { "valid": false, "year": 2023, "month": 2, "day": 29, "reason": "invalid calendar date" },
+      "actual": { "valid": false, "year": 2023, "month": 2, "day": 29, "reason": "invalid calendar date" },
+      "status": "PASS"
+    },
+    {
+      "input": "1900-02-29",
+      "expected": { "valid": false, "year": 1900, "month": 2, "day": 29, "reason": "invalid calendar date" },
+      "actual": { "valid": false, "year": 1900, "month": 2, "day": 29, "reason": "invalid calendar date" },
+      "status": "PASS"
+    },
+    {
+      "input": "2000-02-29",
+      "expected": { "valid": true, "year": 2000, "month": 2, "day": 29 },
+      "actual": { "valid": true, "year": 2000, "month": 2, "day": 29 },
+      "status": "PASS"
+    },
+    {
+      "input": "2024-13-01",
+      "expected": { "valid": false, "year": 2024, "month": 13, "day": 1, "reason": "invalid calendar date" },
+      "actual": { "valid": false, "year": 2024, "month": 13, "day": 1, "reason": "invalid calendar date" },
+      "status": "PASS"
+    },
+    {
+      "input": "2024-04-31",
+      "expected": { "valid": false, "year": 2024, "month": 4, "day": 31, "reason": "invalid calendar date" },
+      "actual": { "valid": false, "year": 2024, "month": 4, "day": 31, "reason": "invalid calendar date" },
+      "status": "PASS"
+    },
+    {
+      "input": "not-a-date",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "input": "2024/02/29",
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    },
+    {
+      "input": 20240229,
+      "expected": null,
+      "actual": null,
+      "status": "PASS"
+    }
+  ]
+}
