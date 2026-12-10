@@ -1,0 +1,63 @@
+{
+  "task": "R54-T004",
+  "branch": "R54-T004",
+  "command": "node --test 07_Day_Functions/applied-labs/r54-t004/example.test.mjs",
+  "exitCode": 0,
+  "toolVersions": {
+    "node": "v24.18.0",
+    "os": "macOS (arm64)"
+  },
+  "summary": {
+    "tests": 4,
+    "suites": 1,
+    "pass": 4,
+    "fail": 0,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "name": "returns \"Hello, Ada!\" for name=Ada and language=en",
+      "input": { "name": "Ada", "language": "en" },
+      "expected": "Hello, Ada!",
+      "actual": "Hello, Ada!",
+      "status": "PASS"
+    },
+    {
+      "name": "uses default language \"en\" when language is omitted or undefined",
+      "input": [{ "name": "Ada" }, { "name": "Ada", "language": null }],
+      "expected": "Hello, Ada!",
+      "actual": "Hello, Ada!",
+      "status": "PASS"
+    },
+    {
+      "name": "rejects blank or non-string names",
+      "input": ["", "   ", "\t\n", null, "undefined"],
+      "expected": "Throws Error matching /Blank name is rejected/",
+      "actual": "Throws Error('Blank name is rejected: name must be a non-empty string.')",
+      "status": "PASS"
+    },
+    {
+      "name": "maintains the input/state-to-output invariant across a short sequence of operations",
+      "input": [
+        { "name": "Ada", "language": "en" },
+        { "name": "Ada" },
+        { "name": "   " },
+        { "name": "Grace", "language": "es" },
+        { "name": "" }
+      ],
+      "expected": {
+        "acceptedCount": 3,
+        "rejectedCount": 2,
+        "totalAttempts": 5,
+        "lastGreeting": "Hola, Grace!"
+      },
+      "actual": {
+        "acceptedCount": 3,
+        "rejectedCount": 2,
+        "totalAttempts": 5,
+        "lastGreeting": "Hola, Grace!"
+      },
+      "status": "PASS"
+    }
+  ]
+}
