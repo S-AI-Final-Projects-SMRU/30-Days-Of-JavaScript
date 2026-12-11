@@ -1,0 +1,14 @@
+{
+  "name": "r54-t005-day27-portfolio-navigation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Day 27 applied lab: keyboard-accessible local portfolio navigation and deterministic tag filter",
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2",
+    "@playwright/test": "1.65.2"
+  }
+}
