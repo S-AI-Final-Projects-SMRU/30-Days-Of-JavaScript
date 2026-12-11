@@ -1,0 +1,12 @@
+{
+  "name": "r54-t001-day30-task-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Day 30 applied lab: small task board with add/complete/filter and versioned localStorage",
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

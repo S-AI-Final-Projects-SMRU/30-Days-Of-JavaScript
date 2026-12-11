@@ -1,0 +1,103 @@
+{
+  "task": "R54-T001",
+  "command": "node 30_Day_Mini_project_final/applied-labs/r54-t001/check.mjs",
+  "exitCode": 0,
+  "toolVersions": {
+    "node": "v26.14.0",
+    "npm": "11.21.3",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6 (playwright chromium-headless-shell v1255)"
+  },
+  "checks": [
+    {
+      "name": "add two tasks, complete one, reload, and filter completed",
+      "inputs": [
+        "Add task: Buy milk",
+        "Add task: Write tests",
+        "Complete task: Buy milk",
+        "Reload page",
+        "Select filter: Completed"
+      ],
+      "expected": {
+        "completedTitles": ["Buy milk"],
+        "activeTitles": ["Write tests"],
+        "allTitles": ["Buy milk", "Write tests"],
+        "consoleErrors": [],
+        "pageErrors": []
+      },
+      "actual": {
+        "completedTitles": ["Buy milk"],
+        "activeTitles": ["Write tests"],
+        "allTitles": ["Buy milk", "Write tests"],
+        "consoleErrors": [],
+        "pageErrors": []
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "handle corrupt JSON in localStorage and recover cleanly",
+      "inputs": [
+        "Set localStorage['r54_t001_task_board'] = '{corrupt-json'",
+        "Reload page",
+        "Add task: Recovered task",
+        "Reload page"
+      ],
+      "expected": {
+        "recovered": "true",
+        "titlesAfterRecovery": [],
+        "titlesAfterNewSave": ["Recovered task"],
+        "consoleErrors": [],
+        "pageErrors": []
+      },
+      "actual": {
+        "recovered": "true",
+        "titlesAfterRecovery": [],
+        "titlesAfterNewSave": ["Recovered task"],
+        "consoleErrors": [],
+        "pageErrors": []
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "handle unsupported schema version and malformed task entries",
+      "inputs": [
+        "Set localStorage['r54_t001_task_board'] = version 99 payload",
+        "Reload page",
+        "Set localStorage['r54_t001_task_board'] = malformed v1 task payload",
+        "Reload page"
+      ],
+      "expected": {
+        "recovered": "true",
+        "taskCount": 0,
+        "consoleErrors": [],
+        "pageErrors": []
+      },
+      "actual": {
+        "recovered": "true",
+        "taskCount": 0,
+        "consoleErrors": [],
+        "pageErrors": []
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "ignore whitespace-only task submissions",
+      "inputs": [
+        "Submit title: '   '"
+      ],
+      "expected": {
+        "taskCount": 0,
+        "emptyStateVisible": true,
+        "consoleErrors": [],
+        "pageErrors": []
+      },
+      "actual": {
+        "taskCount": 0,
+        "emptyStateVisible": true,
+        "consoleErrors": [],
+        "pageErrors": []
+      },
+      "status": "PASS"
+    }
+  ]
+}
