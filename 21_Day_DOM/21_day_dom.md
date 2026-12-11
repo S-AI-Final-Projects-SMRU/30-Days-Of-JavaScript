@@ -44,6 +44,7 @@
 		- [Exercise: Level 2](#exercise-level-2)
 		- [Exercise: Level 3](#exercise-level-3)
 			- [DOM: Mini project 1](#dom-mini-project-1)
+	- [Added Activity: DOM List Rendering Applied Lab](#added-activity-dom-list-rendering-applied-lab)
 
 # Day 21
 
@@ -403,6 +404,23 @@ As you have notice, the properties of css when we use it in JavaScript is going 
 ![Project 1](../images/projects/dom_min_project_challenge_info_day_1.1.gif)
 
 ![Project 2](../images/projects/dom_min_project_challenge_info_day_1.1.png)
+
+## Added Activity: DOM List Rendering Applied Lab
+
+> **Note:** This is an added applied lab activity (`R54-T003`), not an original numbered exercise.
+
+- **Files:** [Applied Lab README](./applied-labs/r54-t003/README.md) · [example.js](./applied-labs/r54-t003/example.js) · [reference.js](./applied-labs/r54-t003/reference.js) · [index.html](./applied-labs/r54-t003/index.html) · [check.mjs](./applied-labs/r54-t003/check.mjs)
+- **Summary:** Safe DOM list rendering using `textContent`, a visible `No items` empty state, and comparison against an independent reference model and expected-result table.
+- **Inputs:**
+  1. Three records: `['Alpha', 'Beta', 'Gamma']`
+  2. Empty array: `[]`
+  3. Script string: `['<script>window.__xssTriggered = true;</script>']`
+- **Expected result:**
+  1. Three records render three `<li>` items with matching text and hide the empty state.
+  2. `[]` renders zero `<li>` items and shows `No items`.
+  3. The `<script>` string renders as literal text with zero injected child elements and zero console/page errors, matching the reference model.
+- **Install prerequisites (clean environment / first run):** `cd 21_Day_DOM/applied-labs/r54-t003 && npm ci && npx playwright install chromium`
+- **Automated check (run from repository root after installing prerequisites):** `node 21_Day_DOM/applied-labs/r54-t003/check.mjs`
 
 🎉 CONGRATULATIONS ! 🎉
 
