@@ -371,6 +371,14 @@ isRaining
 
 1. Write a program which tells the number of days in a month, now consider leap year.
 
+### Added Activity: Applied Lab (R54-T010)
+
+This is an added applied lab (not an original numbered exercise) practicing `if / else if / else` conditionals for score classification (`0..39` -> `'fail'`, `40..74` -> `'pass'`, `75..100` -> `'distinction'`, rejecting scores outside `0..100`) with a regression-focused boundary test against a temporary one-line mutant of the decisive condition.
+
+- Lab files: [example.js](./applied-labs/r54-t010/example.js), [example.test.mjs](./applied-labs/r54-t010/example.test.mjs), [README.md](./applied-labs/r54-t010/README.md)
+- Inputs: `39`, `40`, `74`, `75` (and out-of-range inputs such as `-1`, `101`)
+- Expected result: `39 -> 'fail'`, `40 -> 'pass'`, `74 -> 'pass'`, `75 -> 'distinction'`; scores outside `0..100` throw `RangeError`
+- Verification command: `node --test 04_Day_Conditionals/applied-labs/r54-t010/example.test.mjs`
 
 🎉 CONGRATULATIONS ! 🎉
 
