@@ -1,0 +1,48 @@
+{
+  "task": "R54-T010",
+  "branch": "R54-T010",
+  "baseCommit": "ccac4ee",
+  "toolVersions": {
+    "node": "v24.18.0",
+    "git": "2.54.0 (Apple Git-157)"
+  },
+  "fixtureResults": [
+    { "score": 0, "expected": "fail", "actual": "fail", "passed": true },
+    { "score": 39, "expected": "fail", "actual": "fail", "passed": true },
+    { "score": 40, "expected": "pass", "actual": "pass", "passed": true },
+    { "score": 74, "expected": "pass", "actual": "pass", "passed": true },
+    { "score": 75, "expected": "distinction", "actual": "distinction", "passed": true },
+    { "score": 100, "expected": "distinction", "actual": "distinction", "passed": true }
+  ],
+  "invalidInputsRejected": [
+    { "input": -1, "expectedError": "RangeError", "rejected": true },
+    { "input": 101, "expectedError": "RangeError", "rejected": true },
+    { "input": "NaN", "expectedError": "TypeError", "rejected": true },
+    { "input": "Infinity", "expectedError": "TypeError", "rejected": true },
+    { "input": "75", "expectedError": "TypeError", "rejected": true }
+  ],
+  "checks": {
+    "exampleRun": {
+      "command": "node 04_Day_Conditionals/applied-labs/r54-t010/example.js",
+      "exitCode": 0
+    },
+    "testRunClean": {
+      "command": "node --test 04_Day_Conditionals/applied-labs/r54-t010/example.test.mjs",
+      "exitCode": 0,
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "testRunTemporaryMutant": {
+      "mutation": "else if (score < 75) -> else if (score <= 75)",
+      "command": "node --test 04_Day_Conditionals/applied-labs/r54-t010/example.test.mjs",
+      "exitCode": 1,
+      "tests": 4,
+      "passed": 2,
+      "failed": 2,
+      "failedInput": 75,
+      "expected": "distinction",
+      "actual": "pass"
+    }
+  }
+}
