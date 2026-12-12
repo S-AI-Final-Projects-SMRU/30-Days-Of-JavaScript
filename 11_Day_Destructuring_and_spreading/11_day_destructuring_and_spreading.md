@@ -693,6 +693,15 @@ const users = [
 
 ```
 
+### Added Activity: Applied Lab (R54-T009)
+
+This is an added applied lab (not an original numbered exercise) practicing object destructuring and spreading for configuration merging while preserving explicit falsy overrides (`0` and `false`), paired with an input-scale experiment across three bounded sizes (`10`, `100`, and `500` merges) that asserts correctness and reports operation counts.
+
+- Lab files: [example.js](./applied-labs/r54-t009/example.js), [example.test.mjs](./applied-labs/r54-t009/example.test.mjs), [README.md](./applied-labs/r54-t009/README.md)
+- Inputs: `defaults = { limit: 10, enabled: true }`, `overrides = { limit: 0, enabled: false }`
+- Expected result: `{ limit: 0, enabled: false }`
+- Verification command: `node --test 11_Day_Destructuring_and_spreading/applied-labs/r54-t009/example.test.mjs`
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 10](../10_Day_Sets_and_Maps/10_day_Sets_and_Maps.md) | [Day 12 >>](../12_Day_Regular_expressions/12_day_regular_expressions.md)

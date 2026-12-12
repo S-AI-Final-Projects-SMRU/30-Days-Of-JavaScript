@@ -1,0 +1,50 @@
+{
+  "task": "R54-T009",
+  "item": "11_Day_Destructuring_and_spreading/11_day_destructuring_and_spreading.md",
+  "toolVersions": {
+    "node": "v24.18.0",
+    "git": "2.54.0"
+  },
+  "primaryFixture": {
+    "inputs": {
+      "defaults": { "limit": 10, "enabled": true },
+      "overrides": { "limit": 0, "enabled": false }
+    },
+    "expected": { "limit": 0, "enabled": false },
+    "actual": { "limit": 0, "enabled": false },
+    "match": true
+  },
+  "scaleExperiment": [
+    {
+      "inputSize": 10,
+      "mergeCalls": 10,
+      "keysProcessed": 50,
+      "preservedFalsyCount": 12,
+      "fallbackCount": 0,
+      "allCorrect": true
+    },
+    {
+      "inputSize": 100,
+      "mergeCalls": 100,
+      "keysProcessed": 500,
+      "preservedFalsyCount": 109,
+      "fallbackCount": 0,
+      "allCorrect": true
+    },
+    {
+      "inputSize": 500,
+      "mergeCalls": 500,
+      "keysProcessed": 2500,
+      "preservedFalsyCount": 542,
+      "fallbackCount": 0,
+      "allCorrect": true
+    }
+  ],
+  "testRun": {
+    "command": "node --test 11_Day_Destructuring_and_spreading/applied-labs/r54-t009/example.test.mjs",
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "exitCode": 0
+  }
+}
