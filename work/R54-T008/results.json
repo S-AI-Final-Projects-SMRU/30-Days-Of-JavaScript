@@ -1,0 +1,91 @@
+{
+  "task": "R54-T008",
+  "branch": "R54-T008",
+  "baseCommit": "b143737586aa17d7afc2e31d0b257c40512913d7",
+  "command": "node --test 09_Day_Higher_order_functions/applied-labs/r54-t008/example.test.mjs",
+  "exampleCommand": "node 09_Day_Higher_order_functions/applied-labs/r54-t008/example.js",
+  "exitCode": 0,
+  "toolVersions": {
+    "node": "v24.18.0",
+    "npm": "11.16.0",
+    "platform": "darwin arm64"
+  },
+  "checks": [
+    {
+      "name": "paid 10, unpaid 20, paid 5 gives 15 and no paid orders gives 0",
+      "inputs": {
+        "validMixedOrders": [
+          { "id": "ord-2", "status": "paid", "total": 10 },
+          { "id": "ord-3", "status": "unpaid", "total": 20 },
+          { "id": "ord-4", "status": "paid", "total": 5 }
+        ],
+        "noPaidOrders": [
+          { "id": "ord-1", "status": "unpaid", "total": 20 }
+        ],
+        "emptyArray": []
+      },
+      "expected": {
+        "validMixedOrders": 15,
+        "noPaidOrders": 0,
+        "emptyArray": 0
+      },
+      "actual": {
+        "validMixedOrders": 15,
+        "noPaidOrders": 0,
+        "emptyArray": 0
+      },
+      "status": "pass"
+    },
+    {
+      "name": "demonstrates empty state, error state, and recovery without restarting the session",
+      "inputs": [
+        { "label": "empty-no-paid-orders", "orders": [{ "id": "ord-1", "status": "unpaid", "total": 20 }] },
+        { "label": "error-invalid-batch", "orders": null },
+        {
+          "label": "recovery-valid-orders",
+          "orders": [
+            { "id": "ord-2", "status": "paid", "total": 10 },
+            { "id": "ord-3", "status": "unpaid", "total": 20 },
+            { "id": "ord-4", "status": "paid", "total": 5 }
+          ]
+        }
+      ],
+      "expected": [
+        { "batch": 1, "label": "empty-no-paid-orders", "ok": true, "state": "empty", "paidCount": 0, "grandTotal": 0 },
+        { "batch": 2, "label": "error-invalid-batch", "ok": false, "state": "error", "error": "orders must be an array" },
+        { "batch": 3, "label": "recovery-valid-orders", "ok": true, "state": "recovered", "paidCount": 2, "grandTotal": 15 }
+      ],
+      "actual": [
+        { "batch": 1, "label": "empty-no-paid-orders", "ok": true, "state": "empty", "paidCount": 0, "grandTotal": 0 },
+        { "batch": 2, "label": "error-invalid-batch", "ok": false, "state": "error", "error": "orders must be an array" },
+        { "batch": 3, "label": "recovery-valid-orders", "ok": true, "state": "recovered", "paidCount": 2, "grandTotal": 15 }
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "session recovers cleanly after an invalid order total as well",
+      "inputs": [
+        { "label": "bad-total", "orders": [{ "id": "ord-x", "status": "paid", "total": "NaN" }] },
+        {
+          "label": "valid-next",
+          "orders": [
+            { "id": "ord-2", "status": "paid", "total": 10 },
+            { "id": "ord-3", "status": "unpaid", "total": 20 },
+            { "id": "ord-4", "status": "paid", "total": 5 }
+          ]
+        }
+      ],
+      "expected": {
+        "failed": { "ok": false, "state": "error" },
+        "recovered": { "ok": true, "state": "recovered", "grandTotal": 15 },
+        "historyLength": 2
+      },
+      "actual": {
+        "failed": { "ok": false, "state": "error" },
+        "recovered": { "ok": true, "state": "recovered", "grandTotal": 15 },
+        "historyLength": 2
+      },
+      "status": "pass"
+    }
+  ]
+}

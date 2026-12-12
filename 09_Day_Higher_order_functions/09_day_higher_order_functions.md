@@ -700,6 +700,22 @@ const products = [
    Frequency Distribution: [(20.0, 26), (16.0, 27), (12.0, 32), (8.0, 37), (8.0, 34), (8.0, 33), (8.0, 31), (8.0, 24), (4.0, 38), (4.0, 29), (4.0, 25)]
    ```
 
+## Added Activity: Higher-Order Pipeline (Failure-and-Recovery Lab)
+
+> **Note:** This is an added applied lab activity (`R54-T008`), not an original numbered exercise.
+
+- **Files:** [Applied Lab README](./applied-labs/r54-t008/README.md) · [example.js](./applied-labs/r54-t008/example.js) · [example.test.mjs](./applied-labs/r54-t008/example.test.mjs)
+- **Summary:** Filters paid orders, maps their totals, and reduces to a grand total, demonstrating empty and error states followed by recovery on the next valid input without restarting the session.
+- **Inputs:**
+  1. `[ { status: 'unpaid', total: 20 } ]` (no paid orders — empty state)
+  2. `null` (invalid batch — error state)
+  3. `[ { status: 'paid', total: 10 }, { status: 'unpaid', total: 20 }, { status: 'paid', total: 5 } ]` (valid recovery batch)
+- **Expected result:**
+  1. No paid orders → `0` (`state: 'empty'`)
+  2. Invalid batch → `{ ok: false, state: 'error', error: 'orders must be an array' }`
+  3. `paid 10, unpaid 20, paid 5` → `15` (`state: 'recovered'`)
+- **Automated check (run from repository root):** `node --test 09_Day_Higher_order_functions/applied-labs/r54-t008/example.test.mjs`
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 8](../08_Day_Objects/08_day_objects.md) | [Day 10 >>](../10_Day_Sets_and_Maps/10_day_Sets_and_Maps.md)
